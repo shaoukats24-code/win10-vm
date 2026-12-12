@@ -1,0 +1,23 @@
+services:
+  windows:
+    image: dockurr/windows:latest
+    container_name: windows10
+    environment:
+      VERSION: "10"
+      LANGUAGE: "English"
+      REGION: "en-GB"
+      KEYBOARD: "en-GB"
+      RAM_SIZE: "4G"
+      CPU_CORES: "2"
+      DISK_SIZE: "64G"
+    ports:
+      - "8006:8006"
+    volumes:
+      - windows-data:/storage
+    cap_add:
+      - NET_ADMIN
+    stop_grace_period: 2m
+    restart: unless-stopped
+
+volumes:
+  windows-data:
