@@ -1,0 +1,16 @@
+{
+  "name": "Windows 10 VPS",
+  "image": "mcr.microsoft.com/devcontainers/base:ubuntu",
+  "features": {
+    "ghcr.io/devcontainers/features/docker-in-docker:2": {}
+  },
+  "privileged": true,
+  "forwardPorts": [8006],
+  "portsAttributes": {
+    "8006": {
+      "label": "Windows 10",
+      "onAutoForward": "openBrowser",
+      "visibility": "private"
+    }
+  }
+}
